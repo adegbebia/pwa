@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon app pwa</title>
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <h1>Hello world !!!</h1>
+    <button onclick="enregistrerNom()">Sauvegarder</button>
+    <button onclick="lireNom()">Lire</button>
+    <button onclick="supprimer()">Supprimer</button>
+    <script>
+        function enregistrerNom() {
+            localStorage.setItem("nom","TRAORE");
+        }
+        function lireNom() {
+            alert(localStorage.getItem("nom"));
+        }
+        function supprimer() {
+            localStorage.removeItem("nom")
+            alert("le nom supprimer avec succès")
+        }
+    </script>
+    <script>
+        let request=indexedDB.open("MaBase",1);
+        request.onupgradeneeded=event=>{
+            let db=event.target.result;
+            db.createObjectStore("etudiant",{keyPath: "id"})
+        };
+        request.onsuccess=event=>{
+            let db=event.target.result;
+            let transaction=db.transaction("etudiant", "readwrite");
+            let store=transaction.objectStore("etudiant");
+            store.add({id: 1, nom: "ROIS"})
+            store.get(1).onsuccess=e =>{
+            console.log(e.target.result);
+            
+        };
+        };
+
+        
+
+
+    </script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("/servicesw.js")
+            .then(()=>console.log("Ce navigateur possède un Service worker")
+        )
+        }
+    </script>
+</body>
+</html>
